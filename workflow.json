@@ -1,0 +1,49 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Food Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "calorie_tracker_agent",
+        "type": "Agent",
+        "label": "Calorie Tracker Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Calorie Tracking Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "calorie_tracker_agent"
+      },
+      {
+        "source": "calorie_tracker_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "calorie_tracker_agent",
+      "agent_id": "698f178c47c0a2e88b6b1b82",
+      "name": "Calorie Tracker Agent",
+      "role": "Expert Nutritionist and Calorie Tracking Assistant",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "capabilities": ["json_response"],
+      "tools": [],
+      "managed_agents": []
+    }
+  ]
+}

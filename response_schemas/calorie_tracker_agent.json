@@ -1,0 +1,40 @@
+{
+  "agent_name": "Calorie Tracker Agent",
+  "agent_id": "698f178c47c0a2e88b6b1b82",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "meal_type": {
+      "type": "string",
+      "description": "Type of meal: breakfast, lunch, dinner, snack, or daily_summary"
+    },
+    "food_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "Name of the food item" },
+          "portion": { "type": "string", "description": "Portion size description" },
+          "calories": { "type": "number", "description": "Calorie count" },
+          "protein_g": { "type": "number", "description": "Protein in grams" },
+          "carbs_g": { "type": "number", "description": "Carbohydrates in grams" },
+          "fat_g": { "type": "number", "description": "Fat in grams" },
+          "fiber_g": { "type": "number", "description": "Fiber in grams" }
+        },
+        "required": ["name", "portion", "calories", "protein_g", "carbs_g", "fat_g", "fiber_g"],
+        "additionalProperties": false
+      },
+      "description": "List of food items analyzed"
+    },
+    "total_calories": { "type": "number", "description": "Total calories for this meal/summary" },
+    "total_protein_g": { "type": "number", "description": "Total protein in grams" },
+    "total_carbs_g": { "type": "number", "description": "Total carbs in grams" },
+    "total_fat_g": { "type": "number", "description": "Total fat in grams" },
+    "total_fiber_g": { "type": "number", "description": "Total fiber in grams" },
+    "health_tip": { "type": "string", "description": "A brief health tip or dietary suggestion" },
+    "daily_goal_calories": { "type": "number", "description": "Daily calorie goal (default 2000)" },
+    "remaining_calories": { "type": "number", "description": "Remaining calories for the day" },
+    "message": { "type": "string", "description": "A friendly response message to the user" }
+  }
+}
